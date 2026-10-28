@@ -1,0 +1,69 @@
+================================================================================================
+                                OVERALL COMPLEXITY SUMMARY
+================================================================================================
+
++-----------------------------------------------+-----------------------------------------------+
+| Operation                                     | Time Complexity                               |
++-----------------------------------------------+-----------------------------------------------+
+| Index a character                             | O(log n)                                      |
+| Insert text                                   | O(log n)                                      |
+| Delete text                                   | O(log n)                                      |
+| Extract substring                             | O(log(n) + m)                                 |
+| Build Rope                                    | O(n)                                          |
+| Convert Rope to string                        | O(n)                                          |
+| Diff versions                                 | O(n)                                          |
+| Undo / Redo                                   | O(1)                                          |
+| Checkout version                              | O(1)                                          |
+| Create snapshot                               | O(1)                                          |
++-----------------------------------------------+-----------------------------------------------+
+
+Where:
+  n = Total document length (characters)
+  m = Length of extracted substring (end index - start index)
+
+
+================================================================================================
+1. ROPE ENGINE OPERATIONS TABLE
+================================================================================================
+
++-------------------------------+-------------------------------+-------------------------------+
+| Operation / Function          | Time Complexity               | Space Complexity              |
++-------------------------------+-------------------------------+-------------------------------+
+| index(i)                      | O(log n)                      | O(1)                          |
+| insert(i, text)               | O(log n)                      | O(log n)                      |
+| delete(i, j)                  | O(log n)                      | O(log n)                      |
+| substring(i, j)               | O(log(n) + m)                 | O(m)                          |
+| concat(a, b)                  | O(log n)                      | O(log n)                      |
+| split(i)                      | O(log n)                      | O(log n)                      |
+| build(text)                   | O(n)                          | O(n)                          |
+| to_string()                   | O(n)                          | O(n)                          |
+| stats()                       | O(n)                          | O(log n)                      |
+| check_invariants()            | O(n)                          | O(log n)                      |
+| diff(a, b)                    | O(n)                          | O(n)                          |
+| undo()                        | O(1)                          | O(1)                          |
+| redo()                        | O(1)                          | O(1)                          |
+| checkout(k)                   | O(1)                          | O(1)                          |
+| snapshot creation             | O(1)                          | O(1)                          |
++-------------------------------+-------------------------------+-------------------------------+
+
+
+================================================================================================
+2. COMPARATIVE TIME COMPLEXITY: ROPE vs STRING vs GAP BUFFER
+================================================================================================
+
++-------------------------------+-----------------------+-----------------------+-----------------------+
+| Operation                     | Persistent Rope       | Python String (str)   | Gap Buffer            |
++-------------------------------+-----------------------+-----------------------+-----------------------+
+| Random Index Access           | O(log n)              | O(1)                  | O(1)                  |
+| Random Insert                 | O(log n)              | O(n)                  | O(n)                  |
+| Random Delete                 | O(log n)              | O(n)                  | O(n)                  |
+| Sequential Typing (Cursor)    | O(log n)              | O(n)                  | O(1)                  |
+| Substring [i, j]              | O(log(n) + m)         | O(m)                  | O(m)                  |
+| Concatenation                 | O(log n)              | O(n)                  | O(n)                  |
+| Splitting                     | O(log n)              | O(n)                  | O(n)                  |
+| Diff                          | O(n)                  | O(n)                  | O(n)                  |
+| Undo / Redo                   | O(1)                  | O(n)                  | O(n)                  |
+| Checkout(k)                   | O(1)                  | O(n)                  | O(n)                  |
+| Space per Edit                | O(log n)              | O(n)                  | O(n)                  |
++-------------------------------+-----------------------+-----------------------+-----------------------+
+================================================================================================
